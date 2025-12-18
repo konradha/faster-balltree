@@ -3,6 +3,7 @@ from tqdm import tqdm
 import os
 
 from .fast import build_balltree_fast
+from .faster import build_balltree_faster
 from .reference import build_balltree_ref
 from .lbvh import build_balltree_lbvh
 from .lbvh_faster import build_balltree_ultra
@@ -25,6 +26,11 @@ IMPLEMENTATIONS = {
     },
     "gpu / triton": {
         "fn": build_balltree_fast,
+        "device": "cuda",
+        "is_reference": False,
+    },
+    "gpu / triton++": {
+        "fn": build_balltree_faster,
         "device": "cuda",
         "is_reference": False,
     },

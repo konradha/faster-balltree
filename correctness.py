@@ -1,5 +1,5 @@
 import torch
-from .fast import build_balltree_fast
+from .faster import build_balltree_faster as build_balltree_fast
 from balltree import build_balltree
 import pytest
 
