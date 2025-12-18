@@ -232,7 +232,8 @@ def build_balltree_fast(data, batch_idx):
     seg_batch = torch.arange(n_batches, device=device, dtype=torch.int64)
     current_level = torch.zeros(n_batches, device=device, dtype=torch.int64)
 
-    BLOCK = 128
+    BLOCK = 256
+    num_warps = 8
 
     for level in range(global_max_level):
         n_segs = seg_starts.shape[0]

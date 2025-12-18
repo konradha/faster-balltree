@@ -21,23 +21,23 @@ IMPLEMENTATIONS = {
     "cpu / cython": {
         "fn": build_balltree_ref,
         "device": "cpu",
-        "is_reference": False,
+        "is_reference": True,
     },
     "gpu / triton": {
         "fn": build_balltree_fast,
         "device": "cuda",
         "is_reference": False,
     },
-    "gpu / lbvh": {
-        "fn": build_balltree_lbvh,
-        "device": "cuda",
-        "is_reference": True,
-    },
-    "gpu / lbvh, faster": {
-        "fn": build_balltree_ultra,
-        "device": "cuda",
-        "is_reference": False,
-    },
+    # "gpu / lbvh": {
+    #     "fn": build_balltree_lbvh,
+    #     "device": "cuda",
+    #     "is_reference": True,
+    # },
+    # "gpu / lbvh, faster": {
+    #     "fn": build_balltree_ultra,
+    #     "device": "cuda",
+    #     "is_reference": False,
+    # },
 }
 
 
